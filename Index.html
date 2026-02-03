@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        .question-text {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .yes-btn {
+            background-color: #ff0000;
+            color: #fff;
+        }
+
+        .no-btn {
+            background-color: #000;
+            color: #fff;
+            border: 2px solid #fff;
+            position: absolute;
+            left: 200px;
+        }
+
+        .success-text {
+            font-size: 4rem;
+            text-align: center;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            color: #ff69b4;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .question-text {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+
+            .success-text {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Question -->
+    <div class="page active" id="page1">
+        <h1 class="question-text">Purvaja will you be my valentine? 💕</h1>
+        <div class="buttons-container">
+            <button class="btn yes-btn" onclick="showSuccess()">Yes</button>
+            <button class="btn no-btn" id="noBtn">No</button>
+        </div>
+    </div>
+
+    <!-- Page 2: Success -->
+    <div class="page" id="page2">
+        <h1 class="success-text">Hayye meri jaan 💖✨</h1>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        let moveCount = 0;
+
+        function getRandomPosition() {
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            const randomX = Math.random() * (windowWidth - btnWidth - 40) + 20;
+            const randomY = Math.random() * (windowHeight - btnHeight - 40) + 20;
+
+            return { x: randomX, y: randomY };
+        }
+
+        function moveNoButton() {
+            const pos = getRandomPosition();
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = pos.x + 'px';
+            noBtn.style.top = pos.y + 'px';
+            noBtn.style.transition = 'all 0.3s ease';
+            moveCount++;
+        }
+
+        // Move button on hover
+        noBtn.addEventListener('mouseenter', moveNoButton);
+
+        // Move button on touch (for mobile)
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // Also move on click attempt
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        function showSuccess() {
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page2').classList.add('active');
+            
+            // Optional: Add confetti or celebration effect
+            createHearts();
+        }
+
+        // Create floating hearts animation
+        function createHearts() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = '100%';
+                    heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+                    heart.style.animation = 'floatUp 3s ease-in forwards';
+                    heart.style.pointerEvents = 'none';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        // Add floating animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                to {
+                    transform: translateY(-100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
